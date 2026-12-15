@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temptation Cafe & Restaurant | 36 Mall ke saamne</title>
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net">
+
+<!-- Meta Pixel: Temptation 36 Mall - Landing Page -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1172795172000093');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1172795172000093&ev=PageView&noscript=1"></noscript>
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#111;color:#fff;-webkit-font-smoothing:antialiased}
+  .page{max-width:480px;margin:0 auto}
+  img{display:block;width:100%;object-fit:cover;color:transparent;background:#222}
+
+  .cover{position:relative;height:72vh;min-height:440px;max-height:620px;overflow:hidden}
+  .cover img{height:100%;object-position:center 30%}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.9) 100%)}
+  .cover .txt{position:absolute;left:20px;right:20px;bottom:22px;z-index:1}
+  h1{font-size:30px;line-height:1.15}
+  .where{margin-top:8px;font-size:16px;opacity:.9}
+
+  .cta{display:block;margin:18px 20px 0;text-align:center;background:#e11d48;color:#fff;text-decoration:none;
+       font-weight:700;font-size:19px;padding:17px;border-radius:14px}
+  .cta:active{opacity:.85}
+
+  .food{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 20px 0}
+  .food img{aspect-ratio:1/1;border-radius:14px}
+  .food p{text-align:center;font-weight:600;font-size:15px;margin-top:8px}
+  .old{opacity:.55;font-weight:500}
+  .price{color:#fb7185;font-weight:700}
+  .biryani{object-position:center}
+  .chilli{object-position:center}
+
+  .end{margin:22px 20px 40px}
+  .end .cta{margin:0}
+  .hours{text-align:center;opacity:.6;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3ChWpoiUzHAMhGs6MtBhF7JlN53/19a0f4b2-877b-4250-b24f-dcbc48ef00fa.jpg" alt="Temptations Cafe & Restaurant">
+    <div class="txt">
+      <h1 id="headline">Movie ke baad? Bas saamne aa jao.</h1>
+      <p class="where">📍 36 Mall ke theek saamne, Mangla Chowk</p>
+    </div>
+  </div>
+
+  <a class="cta js-maps" data-pos="main" href="https://www.google.com/maps/dir/?api=1&amp;destination=Temptation%20Cafe%20%26%20Restaurant%2C%20Bilaspur&amp;destination_place_id=ChIJ-2zKPkwNKDoR1ufxuTfoYJw">📍 Location dekho</a>
+
+  <div class="food" id="menu">
+    <div><img class="biryani" loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3ChWpoiUzHAMhGs6MtBhF7JlN53/hf_20261215_002500_1e3d1c96-9a57-4526-9f11-04a873105255.png" alt="Chicken Biryani"><p>Chicken Biryani <s class="old">₹189</s> <span class="price">₹149</span></p></div>
+    <div><img class="chilli" loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3ChWpoiUzHAMhGs6MtBhF7JlN53/hf_20261215_002240_abafa4ae-6c0f-4ee4-92e6-5ff1e62a32a1.png" alt="Chicken Chilli"><p>Chicken Chilli</p></div>
+  </div>
+
+  <div class="end">
+    <a class="cta js-maps" data-pos="bottom" href="https://www.google.com/maps/dir/?api=1&amp;destination=Temptation%20Cafe%20%26%20Restaurant%2C%20Bilaspur&amp;destination_place_id=ChIJ-2zKPkwNKDoR1ufxuTfoYJw">📍 Location dekho</a>
+    <p class="hours">Roz 11 AM – 11:30 PM</p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var persona = (qs.get('p') || 'dost').toLowerCase();
+  var debug = qs.get('debug') === '1';
+
+  var lines = {
+    dost:     'Movie ke baad? Bas saamne aa jao.',
+    couple:   'Movie ke baad dinner, bas saamne.',
+    mummy:    'Aaj mummy ki chhutti 😌',
+    aspirant: 'Padhai se ek break.',
+    sethji:   'Dukaan band? Ab aaram se khana.'
+  };
+  if (lines[persona]) document.getElementById('headline').textContent = lines[persona];
+
+  function track(name, params){
+    try{ if(window.fbq) fbq('track', name, params); }catch(e){}
+    if (debug && window.console) console.log('[pixel]', name, params);
+  }
+
+  // FindLocation: "Location dekho" dabane par (isi par ad set optimize hoga)
+  var links = document.querySelectorAll('.js-maps');
+  for (var i=0;i<links.length;i++){
+    links[i].addEventListener('click', function(ev){
+      var href = this.href;
+      ev.preventDefault();
+      track('FindLocation', {content_category: persona, content_name: this.getAttribute('data-pos')});
+      setTimeout(function(){ location.href = href; }, 350);
+    });
+  }
+
+  // ViewContent: 15 sec ruka ya photos tak scroll kiya
+  var sent = false;
+  function vc(r){ if(sent) return; sent = true; track('ViewContent', {content_category: persona, content_name: r}); }
+  setTimeout(function(){ vc('15s'); }, 15000);
+  var menu = document.getElementById('menu');
+  window.addEventListener('scroll', function(){
+    if (menu.getBoundingClientRect().top < window.innerHeight * 0.7) vc('scroll');
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
