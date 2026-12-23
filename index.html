@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Temptation Cafe & Restaurant | 36 Mall se 300 meter aage</title>
-<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">
-<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net">
 
 <!-- Meta Pixel: Temptation 36 Mall - Landing Page -->
 <script>
@@ -41,8 +39,15 @@ fbq('track','PageView');
   .food p{text-align:center;font-weight:600;font-size:15px;margin-top:8px}
   .old{opacity:.55;font-weight:500}
   .price{color:#fb7185;font-weight:700}
-  .biryani{object-position:center}
-  .chilli{object-position:center}
+  /* pehli dish badi, baaki do neeche */
+  .dish:first-child{grid-column:1/-1}
+  .dish:first-child img{aspect-ratio:5/4}
+  .dish:first-child p{font-size:20px;margin:10px 0 6px}
+  /* dish ads: cover chhota, taaki dish jaldi dikhe */
+  .dish-ad .cover{height:46vh;min-height:320px;max-height:430px}
+  .dish-ad .cover img{object-position:center 46%}
+  .dish-ad h1{font-size:26px}
+  .dish .price{white-space:nowrap}
 
   .end{margin:22px 20px 40px}
   .end .cta{margin:0}
@@ -53,7 +58,7 @@ fbq('track','PageView');
 <div class="page">
 
   <div class="cover">
-    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3ChWpoiUzHAMhGs6MtBhF7JlN53/hf_20261215_011730_18fcdc87-7cb8-44ec-b611-3f7b2c5e8108.png" alt="Temptations Cafe & Restaurant">
+    <img src="/img/front.jpg" alt="Temptations Cafe & Restaurant">
     <div class="txt">
       <h1 id="headline">Movie ke baad khana? Bas 300 meter aage.</h1>
       <p class="where">📍 36 Mall se 300 meter aage, Mangla Chowk</p>
@@ -63,8 +68,9 @@ fbq('track','PageView');
   <a class="cta js-maps" data-pos="main" href="https://www.google.com/maps/dir/?api=1&amp;destination=Temptation%20Cafe%20%26%20Restaurant%2C%20Bilaspur&amp;destination_place_id=ChIJ-2zKPkwNKDoR1ufxuTfoYJw">📍 Location dekho</a>
 
   <div class="food" id="menu">
-    <div><img class="biryani" loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3ChWpoiUzHAMhGs6MtBhF7JlN53/hf_20261215_002500_1e3d1c96-9a57-4526-9f11-04a873105255.png" alt="Chicken Biryani"><p>Chicken Biryani <s class="old">₹189</s> <span class="price">₹149</span></p></div>
-    <div><img class="chilli" loading="lazy" src="https://d8j0ntlcm91z4.cloudfront.net/user_3ChWpoiUzHAMhGs6MtBhF7JlN53/hf_20261215_002240_abafa4ae-6c0f-4ee4-92e6-5ff1e62a32a1.png" alt="Chicken Chilli"><p>Chicken Chilli</p></div>
+    <div class="dish" data-dish="biryani"><img src="/img/biryani.jpg" alt="Chicken Biryani"><p>Chicken Biryani <s class="old">₹189</s> <span class="price">₹149</span></p></div>
+    <div class="dish" data-dish="butter"><img src="/img/butter.jpg" alt="Butter Chicken"><p>Butter Chicken <span class="price">₹190 se</span></p></div>
+    <div class="dish" data-dish="chilli"><img src="/img/chilli.jpg" alt="Chilli Chicken"><p>Chilli Chicken</p></div>
   </div>
 
   <div class="end">
@@ -92,6 +98,13 @@ fbq('track','PageView');
     chilli:   'Chilli Chicken ka mann hai? Bas 300 meter aage.'
   };
   if (lines[persona]) document.getElementById('headline').textContent = lines[persona];
+
+  // Dish ad se aaya: wahi dish sabse upar
+  if (persona === 'butter' || persona === 'chilli') {
+    var food = document.getElementById('menu');
+    food.insertBefore(food.querySelector('[data-dish="' + persona + '"]'), food.firstChild);
+    document.querySelector('.page').classList.add('dish-ad');
+  }
 
   function track(name, params){
     try{ if(window.fbq) fbq('track', name, params); }catch(e){}
