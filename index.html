@@ -69,8 +69,8 @@ fbq('track','PageView');
   <a class="cta js-maps" data-pos="main" href="https://www.google.com/maps/dir/?api=1&amp;destination=Temptation%20Cafe%20%26%20Restaurant%2C%20Bilaspur&amp;destination_place_id=ChIJ-2zKPkwNKDoR1ufxuTfoYJw">📍 Location dekho</a>
 
   <div class="food" id="menu">
-    <div class="dish" data-dish="ccb" hidden><img data-src="/img/chilli-chicken-biryani.jpg" alt="Chilli Chicken Biryani"><p>Chilli Chicken Biryani <span class="price">₹179</span></p></div>
-    <div class="dish" data-dish="biryani"><img src="/img/biryani.jpg" alt="Chicken Biryani"><p>Chicken Biryani <s class="old">₹189</s> <span class="price">₹149</span></p></div>
+    <div class="dish" data-dish="ccb" hidden><img data-src="/img/chilli-chicken-biryani-2.jpg" alt="Chilli Chicken Biryani"><p>Chilli Chicken Biryani <span class="price">₹179</span></p></div>
+    <div class="dish" data-dish="biryani"><img src="/img/biryani-2.jpg" alt="Chicken Biryani"><p>Chicken Biryani <s class="old">₹189</s> <span class="price">₹149</span></p></div>
     <div class="dish" data-dish="butter"><img src="/img/butter.jpg" alt="Butter Chicken"><p>Butter Chicken <span class="price">₹190 se</span></p></div>
     <div class="dish" data-dish="chilli"><img src="/img/chilli.jpg" alt="Chilli Chicken"><p>Chilli Chicken</p></div>
   </div>
@@ -101,6 +101,15 @@ fbq('track','PageView');
     ccb:      'Chilli Chicken Biryani sirf ₹179. Bas 300 meter aage.'
   };
   if (lines[persona]) document.getElementById('headline').textContent = lines[persona];
+
+  // Photo load na ho (slow net) toh 2 baar dobara try
+  function retry(img){
+    var n = 0, base = img.getAttribute('src') || img.getAttribute('data-src');
+    function again(){ if (n++ < 2) setTimeout(function(){ img.src = base + '?r=' + n; }, 1200 * n); }
+    img.addEventListener('error', again);
+    if (img.getAttribute('src') && img.complete && !img.naturalWidth) again();
+  }
+  [].forEach.call(document.images, retry);
 
   // Chilli Chicken Biryani sirf apne ad (?p=ccb) par dikhti hai, baaki pages waise hi
   var food = document.getElementById('menu');
