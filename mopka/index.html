@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temptation Restaurant, Mopka | Hari Amrit ke saamne</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#111;color:#fff;-webkit-font-smoothing:antialiased}
+.page{max-width:480px;margin:0 auto}
+img{display:block;width:100%;object-fit:cover;color:transparent;background:#222}
+.cover{position:relative;height:66vh;min-height:400px;max-height:580px;overflow:hidden}
+.cover img{height:100%;object-position:center 40%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.92) 100%)}
+.txt{position:absolute;left:20px;right:20px;bottom:20px;z-index:1}
+h1{font-size:29px;line-height:1.18}
+.where{margin-top:8px;font-size:17px}
+.cta{display:block;margin:18px 20px 0;text-align:center;background:#c81e1e;color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:17px;border-radius:14px}
+.cta:active{opacity:.85}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 20px 0}
+.pics img{aspect-ratio:1/1;border-radius:14px}
+.pics img:first-child{grid-column:1/-1;aspect-ratio:5/4}
+.end{margin:22px 20px 40px}
+.end .cta{margin:0}
+.hours{text-align:center;color:#bbb;font-size:14px;margin-top:12px}
+</style>
+<!-- Meta Pixel: wahi pixel jo 36 Mall page par hai. Mopka ke events content_category "mopka-..." se alag dikhte hain -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1172795172000093');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1172795172000093&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<div class="page">
+  <div class="cover">
+    <img src="/mopka/img/front.jpg" alt="Temptation Restaurant ka board, Mopka">
+    <div class="txt">
+      <h1 id="headline">Aaj dinner poori family ke saath.</h1>
+      <p class="where">📍 Hari Amrit ke saamne, Mopka</p>
+    </div>
+  </div>
+  <a class="cta js-maps" data-pos="main" href="https://www.google.com/maps/dir/?api=1&amp;destination=Temptation%20Restaurant%2C%20Mopka%2C%20Bilaspur&amp;destination_place_id=ChIJyb4Mc5IKKDoRkmZLcJlVq3o">📍 Rasta dekho</a>
+  <div class="pics" id="pics">
+    <img src="/mopka/img/khana.jpg" alt="Biryani, tikka aur noodles">
+    <img src="/mopka/img/rara.jpg" alt="Chicken Rara Masala">
+    <img src="/mopka/img/hall.jpg" alt="Temptation Restaurant, Mopka ke andar">
+  </div>
+  <div class="end">
+    <a class="cta js-maps" data-pos="bottom" href="https://www.google.com/maps/dir/?api=1&amp;destination=Temptation%20Restaurant%2C%20Mopka%2C%20Bilaspur&amp;destination_place_id=ChIJyb4Mc5IKKDoRkmZLcJlVq3o">📍 Rasta dekho</a>
+    <p class="hours">Veg aur non-veg dono. Roz 11:30 AM – 11:30 PM</p>
+  </div>
+</div>
+<script>
+(function(){
+  var lines = {
+    beta:    'Beta ghar aaya hai? Ek family dinner toh banta hai.',
+    mummy:   'Aaj kitchen band. Bachchon ke saath yahin aa jao.',
+    mehmaan: 'Mehmaan aaye hain? Sabko yahin le aao.',
+    couple:  'Aaj phone nahi, dinner. Sirf aap dono.',
+    papa:    'Ek shaam family ke naam.'
+  };
+  var p = (new URLSearchParams(location.search).get('p') || '').toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(lines, p)) p = 'family';
+  else document.getElementById('headline').textContent = lines[p];
+  function track(name, pos){
+    try { if (window.fbq) fbq('track', name, {content_category: 'mopka-' + p, content_name: pos}); } catch(e){}
+  }
+  // FindLocation: "Rasta dekho" dabane par (isi par ad set optimize hota hai)
+  [].forEach.call(document.querySelectorAll('.js-maps'), function(a){
+    a.addEventListener('click', function(ev){
+      var href = this.href;
+      ev.preventDefault();
+      track('FindLocation', this.getAttribute('data-pos'));
+      setTimeout(function(){ location.href = href; }, 350);
+    });
+  });
+  // ViewContent: 15 sec ruka ya photos tak scroll kiya
+  var sent = false;
+  function vc(r){ if (sent) return; sent = true; track('ViewContent', r); }
+  setTimeout(function(){ vc('15s'); }, 15000);
+  var pics = document.getElementById('pics');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 40 && pics.getBoundingClientRect().top < innerHeight * 0.7) vc('scroll');
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
